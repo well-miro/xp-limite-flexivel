@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Limite flexível · Conceito de produto (fictício)</title>
+<meta name="description" content="Conceito fictício de discovery: ajustar o limite do cartão pelo app, por tempo determinado, em poucos toques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --y:#ffc800; --y-d:#e5b300; --k:#0b0b0b; --k2:#171717; --k3:#262626;
+    --g:#f4f4f2; --line:#e4e4e0; --mut:#6a6a66; --ok:#0c8f5a; --white:#fff;
+    --r:22px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--k);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  h1,h2,h3{letter-spacing:-.02em;line-height:1.1}
+  h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+  .lead{font-size:18px;color:var(--mut);max-width:620px;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font:700 15px Inter,sans-serif;padding:14px 26px;border-radius:999px;border:2px solid var(--y);background:var(--y);color:var(--k);text-decoration:none;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--y-d);border-color:var(--y-d)}
+  .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  .btn.ghost:hover{background:#fff;color:var(--k)}
+  .btn.dark{background:var(--k);border-color:var(--k);color:#fff}
+  .btn.dark:hover{background:var(--k3)}
+
+  /* aviso */
+  .notice{background:var(--y);color:var(--k);font-size:13px;font-weight:600;text-align:center;padding:9px 16px}
+  .notice b{font-weight:800}
+
+  /* nav */
+  header.nav{background:var(--k);color:#fff;position:sticky;top:0;z-index:20}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+  .brand i{width:30px;height:30px;border-radius:8px;background:var(--y);display:inline-block}
+  .nav nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+  .nav nav a{text-decoration:none;opacity:.85}
+  .nav nav a:hover{opacity:1;color:var(--y)}
+  .nav .btn{padding:9px 20px;font-size:13px}
+
+  /* hero */
+  .hero{background:var(--k);color:#fff;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+  .hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:800;margin:16px 0 20px}
+  .hero h1 em{font-style:normal;color:var(--y)}
+  .hero p{font-size:18px;color:#cfcfcb;max-width:520px}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .chips{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:700;border:1px solid #444;border-radius:999px;padding:6px 14px;color:#ddd}
+  .chip b{color:var(--y)}
+  .hero-photo{position:relative}
+  .hero-photo .ph{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--k3)}
+  .hero-photo .ph img{width:100%;height:100%;object-fit:cover}
+  .float{position:absolute;left:-28px;bottom:36px;background:#fff;color:var(--k);border-radius:18px;padding:16px 18px;width:270px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+  .float small{display:block;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+  .float strong{display:block;font-size:22px;margin:2px 0}
+  .float span{font-size:12.5px;color:var(--mut)}
+  .float .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+
+  section{padding:84px 0}
+  .head{margin-bottom:44px}
+  .head .eyebrow{color:var(--y-d);margin-bottom:10px}
+
+  /* passos */
+  .steps{background:var(--g)}
+  .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .step{text-align:center}
+  .step h3{font-size:19px;margin:22px 0 6px}
+  .step p{color:var(--mut);font-size:14.5px;max-width:300px;margin:0 auto}
+  .phone{width:252px;height:508px;margin:0 auto;background:#111;border-radius:38px;padding:9px;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+  .screen{height:100%;background:#fff;border-radius:30px;padding:20px 16px;text-align:left;position:relative;overflow:hidden}
+  .screen .bar{width:70px;height:5px;background:#111;border-radius:9px;margin:-8px auto 16px;opacity:.85}
+  .screen h4{font-size:16px;margin-bottom:2px}
+  .screen .s{font-size:11.5px;color:var(--mut)}
+  .mini{display:flex;gap:6px;margin:14px 0}
+  .mini span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:9px 0;border-radius:10px;background:var(--g)}
+  .mini span.on{background:var(--k);color:var(--y)}
+  .track{height:8px;border-radius:9px;background:var(--line);position:relative;margin:22px 4px 10px}
+  .track i{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--y);border-radius:9px}
+  .track b{position:absolute;left:58%;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--k);border:3px solid var(--y);transform:translateX(-50%)}
+  .big{font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .row{display:flex;justify-content:space-between;font-size:12.5px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .row b{font-weight:700}
+  .pbtn{position:absolute;left:16px;right:16px;bottom:18px;background:var(--y);text-align:center;font-weight:800;font-size:13px;padding:13px;border-radius:999px}
+  .okc{width:62px;height:62px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:34px auto 14px;font-size:30px;font-weight:800}
+  .note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:30px}
+
+  /* cenários */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .scn{border-radius:var(--r);overflow:hidden;background:var(--k);color:#fff;position:relative;min-height:380px;display:flex;align-items:flex-end}
+  .scn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+  .scn:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.88))}
+  .scn div{position:relative;z-index:1;padding:24px}
+  .scn .tag{display:inline-block;background:var(--y);color:var(--k);font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.06em}
+  .scn h3{font-size:22px;margin-bottom:6px}
+  .scn p{font-size:14px;color:#ddd}
+
+  /* simulador */
+  .sim{background:var(--k);color:#fff}
+  .sim .head .eyebrow{color:var(--y)}
+  .sim .lead{color:#bdbdb8}
+  .simbox{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:stretch}
+  .panel{background:var(--k2);border:1px solid #2f2f2f;border-radius:var(--r);padding:28px}
+  .panel label{display:block;font-size:13px;font-weight:700;color:#cfcfcb;margin-bottom:10px}
+  .lim{display:flex;justify-content:space-between;font-size:14px;color:#bdbdb8;margin-bottom:22px}
+  .lim b{color:#fff}
+  input[type=range]{width:100%;accent-color:var(--y);height:6px;margin:6px 0 4px}
+  .scale{display:flex;justify-content:space-between;font-size:12px;color:#8d8d88;margin-bottom:26px}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .days input{position:absolute;opacity:0;pointer-events:none}
+  .days label{margin:0;text-align:center;padding:14px 0;border:2px solid #3a3a3a;border-radius:14px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;transition:.15s}
+  .days label small{display:block;font-size:11px;font-weight:500;color:#9a9a95}
+  .days input:checked + label{border-color:var(--y);background:var(--y);color:var(--k)}
+  .days input:checked + label small{color:#4a3b00}
+  .days input:focus-visible + label{outline:3px solid #fff;outline-offset:2px}
+  .res .kk{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9a9a95;font-weight:700}
+  .res .v{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--y);margin:4px 0 18px}
+  .res .r{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #333;font-size:14px}
+  .res .r span{color:#9a9a95}
+  .res .btn{width:100%;justify-content:center;margin-top:20px}
+  .toast{margin-top:14px;font-size:13px;background:#1f3a2c;color:#bff0d8;border-radius:12px;padding:12px 14px;display:none}
+  .toast.show{display:block}
+  .legal{font-size:12px;color:#8d8d88;margin-top:18px}
+
+  /* diferenciais */
+  .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .f{border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+  .f .ic{width:44px;height:44px;border-radius:12px;background:var(--y);display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:16px}
+  .f h3{font-size:17px;margin-bottom:8px}
+  .f p{font-size:14px;color:var(--mut)}
+
+  /* persona */
+  .persona{background:var(--g)}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .pgrid .ph{border-radius:28px;overflow:hidden;aspect-ratio:5/4;background:var(--k3)}
+  .pgrid .ph img{width:100%;height:100%;object-fit:cover}
+  blockquote{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.3;border-left:6px solid var(--y);padding-left:20px;margin:22px 0}
+  .jt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--y-d)}
+
+  /* bastidores */
+  .back{background:var(--k);color:#fff}
+  .back .head .eyebrow{color:var(--y)}
+  .back .lead{color:#bdbdb8}
+  .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .bc{background:var(--k2);border:1px solid #2f2f2f;border-radius:var(--r);padding:24px}
+  .bc.w2{grid-column:span 2}
+  .bc h3{font-size:16px;color:var(--y);margin-bottom:12px}
+  .bc ul{list-style:none}
+  .bc li{font-size:13.5px;color:#d6d6d1;padding:7px 0 7px 18px;position:relative;border-bottom:1px dashed #333}
+  .bc li:last-child{border:0}
+  .bc li:before{content:"";position:absolute;left:0;top:14px;width:7px;height:7px;border-radius:2px;background:var(--y)}
+  .tbd{display:inline-block;font-size:10.5px;font-weight:800;background:#3a3300;color:var(--y);border-radius:999px;padding:1px 8px;margin-left:4px}
+  .bc p{font-size:13.5px;color:#d6d6d1}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";font-size:24px;line-height:1;color:var(--y-d)}
+  details[open] summary:after{content:"–"}
+  details p{margin-top:12px;color:var(--mut);max-width:760px}
+
+  footer{background:var(--k);color:#aaa;padding:40px 0;font-size:12.5px}
+  footer .wrap{display:grid;gap:10px}
+  footer b{color:#fff}
+  footer a{color:var(--y)}
+
+  @media (max-width:920px){
+    .hero .wrap,.simbox,.pgrid{grid-template-columns:1fr}
+    .float{left:12px}
+    .phones,.cards,.bgrid{grid-template-columns:1fr}
+    .feat{grid-template-columns:1fr 1fr}
+    .bc.w2{grid-column:auto}
+    .nav nav{display:none}
+    section{padding:60px 0}
+  }
+  @media (max-width:520px){.feat{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="notice"><b>Conceito fictício de discovery.</b> Esta página não é um site, produto ou comunicação oficial da XP Investimentos.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i> Limite flexível</a>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#clareza">Clareza</a>
+      <a href="#bastidores">Bastidores do PRD</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn" href="#simulador">Simular ajuste</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:var(--y)">Cartão de crédito · Pessoa física</div>
+      <h1>Precisou de folga no limite? <em>Ajuste pelo app, em minutos.</em></h1>
+      <p>Para a viagem, a compra grande ou a semana de gastos fora do padrão: escolha o valor dentro da sua faixa aprovada, defina por quantos dias e veja claramente quando o limite volta ao normal.</p>
+      <div class="cta">
+        <a class="btn" href="#simulador">Simular meu ajuste</a>
+        <a class="btn ghost" href="#como-funciona">Ver como funciona</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>3</b> toques</span>
+        <span class="chip"><b>7, 15 ou 30</b> dias</span>
+        <span class="chip">Retorno <b>automático</b></span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="ph"><img src="https://images.unsplash.com/photo-1758876202400-64edbefc2256?fm=jpg&q=70&w=1200&auto=format&fit=crop" alt="Mulher sorrindo segurando um cartão de crédito e um smartphone, finalizando uma compra online" onerror="this.style.display='none'"></div>
+      <div class="float">
+        <small>Limite ajustado</small>
+        <strong>R$ 7.000,00</strong>
+        <span><i class="dot"></i>Volta ao normal sozinho em 15 dias (exemplo)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMO FUNCIONA -->
+<section class="steps" id="como-funciona">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Três toques e o limite é seu, pelo tempo que você precisa</h2>
+      <p class="lead">Sem fila de atendimento e sem esperar uma resposta que pode chegar tarde demais.</p>
+    </div>
+    <div class="phones">
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="bar"></div>
+          <h4>Ajustar limite</h4>
+          <div class="s">Limite atual R$ 5.000,00</div>
+          <div class="mini"><span>7 dias</span><span class="on">15 dias</span><span>30 dias</span></div>
+          <div class="s">Quanto a mais você precisa?</div>
+          <div class="big" style="margin-top:6px">+ R$ 2.000</div>
+          <div class="track"><i></i><b></b></div>
+          <div class="s" style="display:flex;justify-content:space-between"><span>R$ 500</span><span>R$ 3.500</span></div>
+          <div class="pbtn">Continuar</div>
+        </div></div>
+        <h3>1. Escolha valor e prazo</h3>
+        <p>Só aparecem opções dentro da faixa pré-aprovada para o seu perfil.</p>
+      </div>
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="bar"></div>
+          <h4>Confirme o ajuste</h4>
+          <div class="s">Confira antes de confirmar</div>
+          <div style="margin-top:12px">
+            <div class="row"><span>Novo limite</span><b>R$ 7.000,00</b></div>
+            <div class="row"><span>Duração</span><b>15 dias</b></div>
+            <div class="row"><span>Volta ao normal</span><b>Automático</b></div>
+            <div class="row"><span>Tipo</span><b>Temporário</b></div>
+          </div>
+          <div class="s" style="margin-top:14px">Este ajuste não altera seu limite permanente.</div>
+          <div class="pbtn">Confirmar com biometria</div>
+        </div></div>
+        <h3>2. Confirme com segurança</h3>
+        <p>Resumo explícito: novo limite, duração e retorno. Autenticação antes de aplicar.</p>
+      </div>
+      <div class="step">
+        <div class="phone"><div class="screen">
+          <div class="bar"></div>
+          <div class="okc">✓</div>
+          <h4 style="text-align:center">Limite ajustado</h4>
+          <div class="s" style="text-align:center;margin-bottom:18px">Pronto para usar agora</div>
+          <div class="row"><span>Limite disponível</span><b>R$ 7.000,00</b></div>
+          <div class="row"><span>Vigência</span><b>15 dias</b></div>
+          <div class="row"><span>Depois disso</span><b>R$ 5.000,00</b></div>
+          <div class="pbtn" style="background:#111;color:var(--y)">Ver detalhes</div>
+        </div></div>
+        <h3>3. Use e acompanhe</h3>
+        <p>O limite vale na hora, com a vigência sempre visível no app.</p>
+      </div>
+    </div>
+    <p class="note">Telas, valores e prazos ilustrativos. As faixas finais por perfil dependem da aprovação do time de Risco.</p>
+  </div>
+</section>
+
+<!-- CENÁRIOS -->
+<section id="momentos">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Para quem precisa no momento certo</div>
+      <h2>Feito para os picos, não para o dia a dia</h2>
+      <p class="lead">O ajuste temporário resolve a necessidade pontual sem transformar o limite em algo permanente.</p>
+    </div>
+    <div class="cards">
+      <article class="scn">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1678667720699-5c0fc04ac166?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Mala aberta com celular e itens de viagem" onerror="this.style.display='none'">
+        <div><span class="tag">Viagem</span><h3>Hospedagem, passagem e passeios</h3><p>Folga para as reservas e para o gasto no destino, por 7, 15 ou 30 dias.</p></div>
+      </article>
+      <article class="scn">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1758526213756-9aecbea6bcfc?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Mulher olhando o celular com um cartão de crédito na mão" onerror="this.style.display='none'">
+        <div><span class="tag">Compra grande</span><h3>Quando a compra passa do limite</h3><p>Ajuste no app e finalize sem dividir em outro cartão ou desistir.</p></div>
+      </article>
+      <article class="scn">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1758598304167-ebf66988f924?fm=jpg&q=70&w=900&auto=format&fit=crop" alt="Jovem sorrindo com cartão e smartphone em casa" onerror="this.style.display='none'">
+        <div><span class="tag">Black Friday</span><h3>Datas de promoção</h3><p>Aproveite o pico de ofertas e volte ao limite normal quando passar.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="sim" id="simulador">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Simulador</div>
+      <h2>Veja como seria o seu ajuste</h2>
+      <p class="lead">Simulação com valores de exemplo para ilustrar o fluxo. Nada é contratado e nenhum dado é enviado.</p>
+    </div>
+    <div class="simbox">
+      <div class="panel">
+        <div class="lim"><span>Limite atual (exemplo)</span><b>R$ 5.000,00</b></div>
+        <label for="extra">Quanto a mais você precisa? <span id="extraOut" style="color:var(--y)">+ R$ 2.000</span></label>
+        <input type="range" id="extra" min="500" max="3500" step="500" value="2000">
+        <div class="scale"><span>R$ 500</span><span>Faixa de exemplo</span><span>R$ 3.500</span></div>
+        <label id="lbl-days">Por quantos dias?</label>
+        <div class="days" role="radiogroup" aria-labelledby="lbl-days">
+          <div><input type="radio" name="d" id="d7" value="7"><label for="d7">7<small>dias</small></label></div>
+          <div><input type="radio" name="d" id="d15" value="15" checked><label for="d15">15<small>dias</small></label></div>
+          <div><input type="radio" name="d" id="d30" value="30"><label for="d30">30<small>dias</small></label></div>
+        </div>
+      </div>
+      <div class="panel res" aria-live="polite">
+        <div class="kk">Novo limite temporário</div>
+        <div class="v" id="newLim">R$ 7.000,00</div>
+        <div class="r"><span>Duração</span><b id="rDur">15 dias</b></div>
+        <div class="r"><span>Volta ao normal em</span><b id="rDate">—</b></div>
+        <div class="r"><span>Limite depois do prazo</span><b>R$ 5.000,00</b></div>
+        <button class="btn" id="confirm" type="button">Simular confirmação</button>
+        <div class="toast" id="toast">Simulação concluída. Nenhum limite foi alterado de verdade.</div>
+      </div>
+    </div>
+    <p class="legal">Valores, faixas e prazos são ilustrativos. A elegibilidade e a faixa por perfil dependem de critérios de risco ainda não definidos para este conceito.</p>
+  </div>
+</section>
+
+<!-- CLAREZA -->
+<section id="clareza">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Clareza e controle</div>
+      <h2>Você entende a regra antes de confirmar</h2>
+      <p class="lead">O ponto central do conceito é evitar confusão entre ajuste temporário e aumento permanente.</p>
+    </div>
+    <div class="feat">
+      <div class="f"><div class="ic">1</div><h3>Faixa pré-aprovada</h3><p>Você escolhe dentro de limites já aprovados para o seu perfil, sem negociar com ninguém.</p></div>
+      <div class="f"><div class="ic">2</div><h3>Resumo explícito</h3><p>Novo limite, duração e data de retorno aparecem antes da confirmação, em linguagem simples.</p></div>
+      <div class="f"><div class="ic">3</div><h3>Retorno automático</h3><p>Ao fim da vigência, o limite volta ao valor anterior sem precisar de nenhuma ação.</p></div>
+      <div class="f"><div class="ic">4</div><h3>Segurança e auditoria</h3><p>Autenticação para confirmar e registro de cada ajuste para acompanhamento de risco.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONA -->
+<section class="persona">
+  <div class="wrap pgrid">
+    <div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1758876202400-64edbefc2256?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Cliente usando o celular e o cartão para concluir um pagamento" onerror="this.style.display='none'"></div>
+    <div>
+      <div class="jt">Job to be done</div>
+      <blockquote>“Quando preciso de folga no meu limite por um evento pontual, quero ajustar pelo app em minutos, para finalizar a compra sem depender do atendimento.”</blockquote>
+      <p class="lead" style="margin-top:0">Cliente pessoa física com cartão de crédito ativo que, em situações pontuais, valoriza velocidade e previsibilidade.</p>
+      <div style="margin-top:24px"><a class="btn dark" href="#simulador">Experimentar o simulador</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BASTIDORES -->
+<section class="back" id="bastidores">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Bastidores do PRD</div>
+      <h2>O que este conceito pretende provar</h2>
+      <p class="lead">Resumo para o time de discovery. Itens marcados como “a definir” dependem de dados internos ou de decisões de Risco.</p>
+    </div>
+    <div class="bgrid">
+      <div class="bc w2">
+        <h3>Problema</h3>
+        <p>Clientes PF com cartão ativo não conseguem ajustar o limite no momento da necessidade (viagem, compra grande, Black Friday) e dependem de atendimento com espera e incerteza. Há custo de atendimento, perda de receita quando a compra migra ou é abandonada, e piora da percepção do produto.</p>
+      </div>
+      <div class="bc">
+        <h3>Fora do escopo</h3>
+        <ul><li>Aumento permanente de limite</li><li>Ajuste manual via atendimento neste fluxo</li><li>Faixas finais por perfil (decisão de Risco)</li></ul>
+      </div>
+      <div class="bc">
+        <h3>Hipóteses a validar</h3>
+        <ul>
+          <li>Com faixas pré-aprovadas, a maioria resolve a necessidade sem atendimento.</li>
+          <li>Comunicação clara de valor, prazo e retorno reduz a confusão com aumento permanente.</li>
+          <li>Faixas conservadoras não elevam a inadimplência do grupo piloto.</li>
+        </ul>
+      </div>
+      <div class="bc">
+        <h3>Métricas</h3>
+        <ul>
+          <li><b>North Star:</b> adoção do ajuste temporário entre elegíveis <span class="tbd">a definir</span></li>
+          <li>Tempo até ajustar, app vs. atendimento <span class="tbd">a definir</span></li>
+          <li>Queda de chamados sobre ajuste de limite <span class="tbd">a definir</span></li>
+          <li>Uso do limite adicional por perfil</li>
+          <li>NPS do fluxo (compreensão da vigência)</li>
+          <li><b>Guardrail:</b> inadimplência do grupo pós-ajuste</li>
+        </ul>
+      </div>
+      <div class="bc">
+        <h3>Riscos</h3>
+        <ul>
+          <li>Faixas e elegibilidade ainda não definidas por Risco</li>
+          <li>Cliente confunde temporário com permanente</li>
+          <li>Possível mudança regulatória sobre limite e rotativo</li>
+          <li>Uso do ajuste como extensão de renda</li>
+          <li>APIs, logs e feature flags para rollout controlado</li>
+        </ul>
+      </div>
+      <div class="bc">
+        <h3>Lacunas antes de fixar metas</h3>
+        <ul>
+          <li>Volume, frequência e motivos dos pedidos hoje</li>
+          <li>Tempo médio atual e taxa de desistência</li>
+          <li>Faixas e durações aprovadas por perfil</li>
+          <li>Linha de base de inadimplência por grupo</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="head">
+      <div class="eyebrow" style="color:var(--y-d)">Dúvidas frequentes</div>
+      <h2>O que o cliente vai querer saber</h2>
+    </div>
+    <details open><summary>Qual a diferença entre ajuste temporário e aumento permanente?</summary><p>O ajuste temporário vale só pelo período escolhido (7, 15 ou 30 dias) e volta ao valor anterior automaticamente. O aumento permanente está fora do escopo deste conceito.</p></details>
+    <details><summary>Quem poderá usar?</summary><p>Clientes pessoa física com cartão de crédito ativo e elegíveis. As regras de elegibilidade serão definidas pelo time de Risco.</p></details>
+    <details><summary>Quanto poderei ajustar?</summary><p>Dentro de uma faixa pré-aprovada por perfil. Os valores finais ainda estão em definição e os números desta página são apenas exemplos.</p></details>
+    <details><summary>Preciso falar com o atendimento?</summary><p>Não. O fluxo foi pensado para ser autônomo no app, com autenticação para confirmar o ajuste.</p></details>
+    <details><summary>Como saberei quando o limite volta ao normal?</summary><p>A tela de confirmação mostra a duração e o retorno, e a vigência fica visível no app enquanto o ajuste estiver ativo.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Conceito fictício para fins de discovery.</b> Esta página não representa produto, oferta ou comunicação da XP Investimentos e não está associada à empresa. Não contém informações financeiras reais.</div>
+    <div>Baseado no PRD “Ajustar limite do cartão pelo app para oferecer flexibilidade pontual ao cliente”. Telas, valores e prazos ilustrativos.</div>
+    <div>Fotos: Vitaly Gariev e Paige Cody, via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (<a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash License</a>).</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cur=5000, extra=document.getElementById('extra');
+  var fmt=function(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})};
+  function days(){var c=document.querySelector('input[name=d]:checked');return c?parseInt(c.value,10):15}
+  function upd(){
+    var e=parseInt(extra.value,10), d=days(), t=new Date();
+    t.setDate(t.getDate()+d);
+    document.getElementById('extraOut').textContent='+ '+fmt(e).replace(',00','');
+    document.getElementById('newLim').textContent=fmt(cur+e);
+    document.getElementById('rDur').textContent=d+' dias';
+    document.getElementById('rDate').textContent=t.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+    document.getElementById('toast').classList.remove('show');
+  }
+  extra.addEventListener('input',upd);
+  document.querySelectorAll('input[name=d]').forEach(function(r){r.addEventListener('change',upd)});
+  document.getElementById('confirm').addEventListener('click',function(){document.getElementById('toast').classList.add('show')});
+  upd();
+})();
+</script>
+</body>
+</html>
