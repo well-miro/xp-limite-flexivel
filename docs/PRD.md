@@ -57,6 +57,8 @@ A proposta de valor: **mais limite sem vender investimentos**. O cliente mantém
 5. Tela de sucesso e notificação.
 6. Atalho no Home/Dashboard para "Ajustar limite".
 
+> **Protótipo MVP (wireframe de alto nível):** o fluxo completo das 6 telas está disponível como protótipo interativo no board Miro: [Wireframe MVP — Limite Flexível](https://miro.com/app/board/uXjVECiSoUI=/?moveToWidget=3458764693496623844&cot=14).
+
 ### Fora do escopo (MVP)
 - Limite temporário por prazo (7, 15 ou 30 dias), explorado na página de conceito deste repositório. Fica como possível evolução (ver seção 13).
 - Análise de crédito tradicional e aumento de limite sem garantia.
@@ -217,3 +219,4 @@ Achados da leitura das 6 telas, para tratar antes do refinamento:
 | Versão | Data | Autor | Mudança |
 |---|---|---|---|
 | 0.1 | 15/12/2026 | Wellington Freitas (rascunho com apoio de IA) | Primeira versão, derivada do protótipo Miro de 6 telas |
+| 0.2 | 15/12/2026 | Wellington Freitas | Adiciona link do protótipo MVP (wireframe) na seção 5. Escopo |
