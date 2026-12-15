@@ -8,6 +8,7 @@
 | Data | 15/12/2026 |
 | Área | Pessoa Física, Cartões e Investimentos |
 | Protótipo de referência | Board Miro "PRD vivo, XP Investimentos (PF)", container "Protótipo" (6 telas) |
+| Design no Figma | [XPI Demo prototype](https://www.figma.com/design/vYuhfVmmDisqpAbMSut80m/XPI-Demo-prototype) |
 | Fonte da verdade das decisões | Board Miro (PRD vivo). Este arquivo é a versão versionada em Git |
 | Rastreabilidade | Épicos e histórias no Azure DevOps, com IDs `AB#nnnn` (a criar) |
 
