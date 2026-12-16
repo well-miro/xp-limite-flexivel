@@ -69,6 +69,8 @@ A proposta de valor: **mais limite sem vender investimentos**. O cliente mantém
 
 ## 6. Jornada do cliente e fluxo do protótipo
 
+> **Jornada do cliente (mapa completo):** a jornada detalhada com fases, touchpoints, dores e oportunidades está disponível no board Miro: [Customer Journey — Limite Flexível](https://miro.com/app/board/uXjVECiSoUI=/?moveToWidget=3458764693452363964&cot=14).
+
 ```
 Home / Dashboard
    └─ "Ajustar limite"
@@ -223,3 +225,4 @@ Achados da leitura das 6 telas, para tratar antes do refinamento:
 | 0.1 | 15/12/2026 | Wellington Freitas (rascunho com apoio de IA) | Primeira versão, derivada do protótipo Miro de 6 telas |
 | 0.2 | 15/12/2026 | Wellington Freitas | Adiciona link do protótipo MVP (wireframe) na seção 5. Escopo |
 | 0.3 | 16/12/2026 | Wellington Freitas | Adiciona parágrafo de Evidências na seção 2. Contexto e problema |
+| 0.4 | 16/12/2026 | Wellington Freitas | Adiciona link da jornada do cliente (Miro) na seção 6 |
