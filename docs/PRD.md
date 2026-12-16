@@ -26,6 +26,8 @@ A proposta de valor: **mais limite sem vender investimentos**. O cliente mantém
 - Clientes com patrimônio investido, mas limite insuficiente, tendem a resgatar investimentos ou a usar outro cartão (hipótese a validar em pesquisa).
 - Hoje não existe, neste protótipo, um fluxo autônomo para o cliente enxergar a relação entre investimentos e limite, nem para ajustá-la.
 
+**Evidências:** Depoimentos de clientes relatando espera longa, impossibilidade de encontrar opção no app e perda de compras; pesquisa de mercado mostra autoajuste como padrão entre grandes emissores; PRD v3 e exercícios internos (Crazy Eight) apontam voto em fluxo 3-toques e necessidade de clareza.
+
 **Oportunidade:** conectar Investimentos e Cartão em uma jornada única, com transparência sobre o que fica bloqueado.
 
 ## 3. Objetivos e métricas de sucesso
@@ -220,3 +222,4 @@ Achados da leitura das 6 telas, para tratar antes do refinamento:
 |---|---|---|---|
 | 0.1 | 15/12/2026 | Wellington Freitas (rascunho com apoio de IA) | Primeira versão, derivada do protótipo Miro de 6 telas |
 | 0.2 | 15/12/2026 | Wellington Freitas | Adiciona link do protótipo MVP (wireframe) na seção 5. Escopo |
+| 0.3 | 16/12/2026 | Wellington Freitas | Adiciona parágrafo de Evidências na seção 2. Contexto e problema |
